@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tủ sách Thay đổi bản thân</title>
+<meta name="description" content="Những cuốn sách và món đồ nhỏ giúp mình sống tốt hơn mỗi ngày.">
+<meta property="og:title" content="Tủ sách Thay đổi bản thân">
+<meta property="og:description" content="Sách và đồ dùng nhỏ giúp sống tốt hơn mỗi ngày.">
+<style>
+  :root{--bg:#faf7f2;--card:#fff;--ink:#1f1d1a;--muted:#6b665e;--line:#ebe5da;--accent:#ee4d2d;--accent-ink:#fff;--chip:#f3eee5}
+  :root[data-theme=dark]{--bg:#161513;--card:#201e1b;--ink:#f2efe9;--muted:#a59f95;--line:#2f2c28;--chip:#2a2723}
+  @media (prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#161513;--card:#201e1b;--ink:#f2efe9;--muted:#a59f95;--line:#2f2c28;--chip:#2a2723}}
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+  .wrap{max-width:560px;margin:0 auto;padding:28px 16px 48px}
+  header{text-align:center;margin-bottom:20px}
+  h1{font-size:1.55rem;line-height:1.25;margin:0 0 6px;letter-spacing:-.01em}
+  header p{margin:0;color:var(--muted)}
+  .note{font-size:.82rem;color:var(--muted);background:var(--chip);border-radius:10px;padding:10px 12px;margin:16px 0 8px}
+  nav{display:flex;gap:8px;overflow-x:auto;padding:6px 0 14px;position:sticky;top:0;background:var(--bg);z-index:2;scrollbar-width:none}
+  nav::-webkit-scrollbar{display:none}
+  nav button{flex:none;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:999px;padding:7px 14px;font:inherit;font-size:.9rem;cursor:pointer}
+  nav button[aria-pressed="true"]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+  h2{font-size:1.05rem;margin:22px 0 10px}
+  .item{display:flex;gap:12px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:10px;margin-bottom:10px;text-decoration:none;color:inherit;transition:transform .12s}
+  .item:active{transform:scale(.98)}
+  .item img{width:76px;height:76px;object-fit:cover;border-radius:10px;flex:none;background:var(--chip)}
+  .info{min-width:0;flex:1}
+  .t{font-weight:600;line-height:1.3}
+  .d{font-size:.86rem;color:var(--muted);margin-top:2px}
+  .meta{display:flex;gap:8px;align-items:center;margin-top:6px;font-size:.85rem}
+  .price{font-weight:700}
+  .sold{color:var(--muted)}
+  .go{flex:none;background:var(--accent);color:var(--accent-ink);border-radius:10px;padding:8px 12px;font-size:.85rem;font-weight:600}
+  footer{text-align:center;color:var(--muted);font-size:.8rem;margin-top:28px}
+  [hidden]{display:none!important}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <h1>Tủ sách Thay đổi bản thân</h1>
+    <p>Những cuốn sách và món đồ nhỏ giúp mình sống tốt hơn mỗi ngày.</p>
+  </header>
+
+  <p class="note">Các link bên dưới là link tiếp thị liên kết Shopee. Bạn mua qua link thì giá không đổi, mình nhận một khoản hoa hồng nhỏ để làm thêm nội dung. Cảm ơn bạn!</p>
+
+  <nav aria-label="Lọc theo nhóm">
+    <button type="button" data-f="all" aria-pressed="true">Tất cả</button>
+    <button type="button" data-f="sach" aria-pressed="false">Sách</button>
+    <button type="button" data-f="ban" aria-pressed="false">Góc học tập</button>
+    <button type="button" data-f="meo" aria-pressed="false">Cho mèo</button>
+  </nav>
+
+  <main id="list"></main>
+
+  <footer>Giá và số lượt bán lấy từ Shopee ngày 06/12/2026, có thể đã thay đổi.</footer>
+</div>
+
+<script>
+const ITEMS = [
+  {g:"sach", t:"Khát Vọng Vô Bờ Chứ Đừng Dại Khờ", d:"Cho những ngày thấy mình chững lại, cần một cú hích.", p:55000, s:"4k+", u:"https://s.shopee.vn/1CVh3Tdyq", i:"vn-11134207-7ras8-m0sbkexu775925.webp"},
+  {g:"sach", t:"Mặt Dày Tâm Đen", d:"Tâm lý học ứng xử: bớt cả nể, biết giữ ranh giới.", p:99000, s:"2k+", u:"https://s.shopee.vn/8VB3og1tNv", i:"vn-11134207-7r98o-looynbz078ls92.webp"},
+  {g:"sach", t:"Sự Bình Tĩnh", d:"Tâm lý học kết hợp triết học, giữ đầu óc vững khi rối.", p:93500, s:"1k+", u:"https://s.shopee.vn/7Kz6QXfWvl", i:"vn-11134207-820l4-mfi0bo0tu7ta11.webp"},
+  {g:"sach", t:"Xé Vài Trang Thanh Xuân Đổi Lấy Một Bản Thân Nỗ Lực", d:"Dành cho tuổi 20 đang loay hoay tìm hướng đi.", p:118680, s:"896", u:"https://s.shopee.vn/1qe9sPDNKf", i:"vn-11134207-81ztc-mrzd4a62in7of0.webp"},
+  {g:"sach", t:"Bộ 7 sách Maxwell Moments + Austin Kleon", d:"Nhiều cuốn mỏng, đọc mỗi tối một chút.", p:84150, s:"1k+", u:"https://s.shopee.vn/4LLUr0mt1G", i:"vn-11134207-81ztc-mt2701zjx5ac80.webp"},
+  {g:"sach", t:"Bạn Chính Là Kho Báu Của Bản Thân", d:"Hướng nghiệp, nhìn lại điểm mạnh của chính mình.", p:127280, s:"427", u:"https://s.shopee.vn/9pgRP70Nhu", i:"vn-11134207-820l4-mhvnllveje2o05.webp"},
+  {g:"sach", t:"Kế Hoạch Tự Tin – Nâng Cấp Bản Thân", d:"Cho người muốn tự tin hơn khi đi làm, giao tiếp.", p:107500, s:"342", u:"https://s.shopee.vn/qlcgZrxef", i:"vn-11134207-820l4-mhu5cup5fg1x83.webp"},
+  {g:"sach", t:"Tư Duy Đúng – Phương Pháp Đúng – Quản Lý Đúng", d:"Bản in màu, về cách làm việc và quản lý.", p:175000, s:"243", u:"https://s.shopee.vn/907KPaDWQI", i:"vn-11134207-81ztc-mu0d0bdg5ibl5c.webp"},
+  {g:"sach", t:"Đọc Vị Con Người Như Đọc Một Cuốn Sách", d:"Hiểu người khác qua lời nói và cử chỉ.", p:134680, s:"148", u:"https://s.shopee.vn/gSCUGQPUb", i:"vn-11134207-820l4-miguhuvhk5xf4f.webp"},
+  {g:"sach", t:"Không Nỗ Lực Sẽ Không Có Quyền Lựa Chọn Tương Lai", d:"Sách động lực cho mùa thi, mùa chạy deadline.", p:183000, s:"158", u:"https://s.shopee.vn/AUw8CM1uLz", i:"vn-11134207-81ztc-muhliurrr6dc20.webp"},
+  {g:"sach", t:"Combo 4 cuốn Tâm lý học", d:"Trò chơi tâm lý, thao túng tâm lý… đọc để tự vệ.", p:642320, s:"300", u:"https://s.shopee.vn/40ieSPzmXQ", i:"sg-11134201-7ra1f-m4zrg15sbfcb42.webp"},
+  {g:"ban",  t:"Đèn bàn LED sạc pin", d:"Đọc sách buổi tối không mỏi mắt, không vướng dây.", p:88350, s:"249", u:"https://s.shopee.vn/5qAIdnjWwq", i:"sg-11134201-7rff3-m32mjbpgerspca.webp"},
+  {g:"meo",  t:"Cần câu ghẹo mèo", d:"15 nghìn đổi lấy 15 phút boss chạy nhảy.", p:15000, s:"341", u:"https://s.shopee.vn/1LhtHXNxyc", i:"sg-11134201-824g3-mputzhqgojcya4.webp"}
+];
+const GROUPS = {sach:"Sách nên đọc", ban:"Góc học tập", meo:"Cho boss mèo"};
+const fmt = n => n.toLocaleString("vi-VN") + "đ";
+const list = document.getElementById("list");
+
+for (const [g, name] of Object.entries(GROUPS)) {
+  const sec = document.createElement("section");
+  sec.dataset.g = g;
+  sec.innerHTML = `<h2>${name}</h2>`;
+  for (const it of ITEMS.filter(x => x.g === g)) {
+    const a = document.createElement("a");
+    a.className = "item";
+    a.href = it.u;
+    a.target = "_blank";
+    a.rel = "nofollow sponsored noopener";
+    a.innerHTML = `<img loading="lazy" referrerpolicy="no-referrer" alt="" src="${it.i}">
+      <div class="info"><div class="t"></div><div class="d"></div>
+      <div class="meta"><span class="price">${fmt(it.p)}</span><span class="sold">· ${it.s} đã bán</span></div></div>
+      <span class="go">Xem</span>`;
+    a.querySelector(".t").textContent = it.t;
+    a.querySelector(".d").textContent = it.d;
+    sec.appendChild(a);
+  }
+  list.appendChild(sec);
+}
+
+document.querySelectorAll("nav button").forEach(b => b.addEventListener("click", () => {
+  document.querySelectorAll("nav button").forEach(x => x.setAttribute("aria-pressed", x === b));
+  const f = b.dataset.f;
+  document.querySelectorAll("#list section").forEach(s => s.hidden = f !== "all" && s.dataset.g !== f);
+}));
+</script>
+</body>
+</html>

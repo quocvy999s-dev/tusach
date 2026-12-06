@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Góc Setup Xinh</title>
+<meta name="description" content="Đồ công nghệ nhỏ gọn và đồ decor thích mắt cho góc phòng, bàn làm việc.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE: thân thiện, gọn, như một người bạn khoe góc phòng
+   IDEA: một chiếc bàn setup buổi tối, đèn RGB hắt lên tường
+   PICTURE: dải đèn glow phía sau tiêu đề + lưới thẻ sản phẩm như món đồ trên kệ
+   COLOUR and TYPE: nền đêm tím than, glow hồng–xanh, nút cam Shopee; Be Vietnam Pro
+   LAYOUT: tiêu đề, bộ lọc dính, lưới 2 cột trên điện thoại, 3 cột trên máy tính */
+:root{color-scheme:light dark;
+  --bg:light-dark(#f6f4fb,#0f0c1a);--card:light-dark(#ffffff,#1a1628);--ink:light-dark(#1b1730,#f1eefb);
+  --muted:light-dark(#625c78,#a9a2c2);--line:light-dark(#e4e0f0,#2a2540);--chip:light-dark(#ece8f6,#221d35);
+  --g1:#ff4fa3;--g2:#3ad6ff;--cta:#ee4d2d}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Be Vietnam Pro",system-ui,sans-serif;overflow-x:clip}
+.wrap{max-width:1000px;margin:0 auto;padding:0 max(4vw,14px) 48px}
+.hero{position:relative;padding:44px 0 22px;text-align:center;isolation:isolate}
+.hero::before{content:"";position:absolute;inset:18px 6% auto;height:150px;z-index:-1;border-radius:50%;
+  background:radial-gradient(closest-side,color-mix(in srgb,var(--g1) 45%,transparent),transparent),
+             radial-gradient(closest-side at 70% 60%,color-mix(in srgb,var(--g2) 40%,transparent),transparent);
+  filter:blur(28px);opacity:.75}
+.strip{width:min(320px,70%);height:6px;margin:0 auto 18px;border-radius:6px;background:linear-gradient(90deg,var(--g1),#b46bff,var(--g2));box-shadow:0 0 18px var(--g1),0 0 30px var(--g2)}
+h1{font-size:clamp(32px,7vw,48px);line-height:1.05;margin:0 0 10px;font-weight:800;text-wrap:balance}
+.hero p{margin:0 auto;max-width:34ch;color:var(--muted)}
+.note{font-size:.82rem;color:var(--muted);background:var(--chip);border-radius:12px;padding:10px 14px;margin:18px auto 0;max-width:620px}
+nav{position:sticky;top:0;z-index:5;background:var(--bg);display:flex;gap:8px;overflow-x:auto;padding:12px 0;scrollbar-width:none}
+nav::-webkit-scrollbar{display:none}
+nav button{flex:none;min-height:40px;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:999px;padding:0 16px;font:inherit;font-size:.92rem;cursor:pointer}
+nav button[aria-pressed="true"]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+nav button:focus-visible,.card:focus-visible{outline:3px solid var(--g2);outline-offset:2px}
+h2{font-size:1.15rem;margin:22px 0 12px;display:flex;align-items:center;gap:10px}
+h2 span{font-size:.8rem;color:var(--muted);font-weight:400}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,150px),1fr));gap:12px}
+@media(min-width:700px){.grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}}
+.card{display:flex;flex-direction:column;background:var(--card);border:1px solid var(--line);border-radius:16px;overflow:hidden;text-decoration:none;color:inherit;transition:transform .15s,box-shadow .15s}
+.card:hover{transform:translateY(-2px);box-shadow:0 8px 24px color-mix(in srgb,var(--g1) 18%,transparent)}
+.card img{width:100%;aspect-ratio:1;object-fit:cover;background:var(--chip);display:block}
+.body{padding:10px 12px 12px;display:flex;flex-direction:column;gap:4px;flex:1}
+.t{font-weight:600;line-height:1.3;font-size:.95rem}
+.d{font-size:.84rem;color:var(--muted);line-height:1.4}
+.foot{margin-top:auto;padding-top:8px;display:flex;align-items:center;justify-content:space-between;gap:6px;flex-wrap:wrap}
+.price{font-weight:800;white-space:nowrap}
+.sold{font-size:.78rem;color:var(--muted);white-space:nowrap}
+.go{display:block;margin-top:8px;text-align:center;background:var(--cta);color:#fff;border-radius:10px;padding:8px 0;font-size:.88rem;font-weight:600}
+.empty{color:var(--muted);text-align:center;padding:30px 0}
+footer{text-align:center;color:var(--muted);font-size:.8rem;margin-top:32px}
+[hidden]{display:none!important}
+@media(prefers-reduced-motion:reduce){.card{transition:none}.card:hover{transform:none}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="hero">
+    <div class="strip" aria-hidden="true"></div>
+    <h1>Góc Setup Xinh</h1>
+    <p>Đồ công nghệ nhỏ gọn và đồ decor thích mắt cho bàn làm việc, góc phòng.</p>
+    <p class="note">Các link bên dưới là link tiếp thị liên kết Shopee. Bạn mua qua link thì giá không đổi, mình nhận một khoản hoa hồng nhỏ. Cảm ơn bạn!</p>
+  </header>
+
+  <nav aria-label="Lọc sản phẩm">
+    <button type="button" data-f="all" aria-pressed="true">Tất cả</button>
+    <button type="button" data-f="tech" aria-pressed="false">Công nghệ</button>
+    <button type="button" data-f="light" aria-pressed="false">Đèn</button>
+    <button type="button" data-f="decor" aria-pressed="false">Decor</button>
+    <button type="button" data-f="cheap" aria-pressed="false">Dưới 150k</button>
+  </nav>
+
+  <main id="list"></main>
+  <p class="empty" id="empty" hidden>Chưa có món nào trong mục này.</p>
+
+  <footer>Giá và lượt bán lấy từ Shopee ngày 06/12/2026, có thể đã thay đổi.</footer>
+</div>
+
+<script>
+{
+const I = [
+  {g:"tech", tag:["light"], t:"Bộ đèn LED tam giác + thanh RGB ghép tường", d:"Ghép thành hình trên tường, đổi màu RGB. Điểm nhấn cho góc gaming.", p:2490000, s:"302", u:"https://s.shopee.vn/60TirGlmLh", i:"vn-11134207-81ztc-mublo0mdqcquc9"},
+  {g:"tech", tag:[], t:"Vention sạc dự phòng 10.000mAh 35W mini", d:"Nhỏ gọn, có cáp tích hợp, sạc nhanh 35W.", p:624000, s:"5k+", u:"https://s.shopee.vn/6q2pqo4frV", i:"cn-11134207-820l4-ms2ge173jsw251"},
+  {g:"tech", tag:[], t:"Vention sạc dự phòng màu cam, sạc không dây 15W", d:"Đặt điện thoại lên là sạc, màu cam nổi bật.", p:495400, s:"2k+", u:"https://s.shopee.vn/7AfgFQCCkV", i:"cn-11134207-820l4-mvl4cyq5e70i29"},
+  {g:"tech", tag:["light"], t:"Dây LED cảm biến chuyển động 5m", d:"Dán gầm bếp, tủ quần áo. Có người đi qua là tự sáng.", p:129263, s:"1k+", u:"https://s.shopee.vn/50bBfXQgrg", i:"vn-11134207-7ras8-mckeuibcks4c07"},
+  {g:"tech", tag:[], t:"Combo củ sạc nhanh kèm cáp", d:"Củ sạc Type-C kèm dây, giá mềm. Xem công suất từng loại trên Shopee.", p:87000, s:"234", u:"https://s.shopee.vn/8VB3pztvbm", i:"vn-11134207-7r98o-lualwybddkb514"},
+  {g:"decor", tag:["light"], t:"Đèn thả trần quả cầu hiện đại", d:"Treo hành lang, phòng khách cho ánh sáng ấm.", p:297000, s:"103", u:"https://s.shopee.vn/2qWh5UNDax", i:"cc80ef5e34a5bb42ef23dc4ac6e31480"},
+  {g:"decor", tag:["light"], t:"Đèn ngủ hình chuông cảm ứng", d:"Chạm để bật, dáng chuông xinh để đầu giường.", p:100000, s:"169", u:"https://s.shopee.vn/qlchodhS9", i:"vn-11134201-81ztc-mv6xvivlpert17"},
+  {g:"decor", tag:[], t:"Dây lá Monstera giả", d:"Treo cửa sổ, kệ sách cho góc phòng xanh mà không cần tưới.", p:143208, s:"609", u:"https://s.shopee.vn/5AubrnE04s", i:"9f49e24392ec3f940ba3e3e4eec2a516"},
+  {g:"decor", tag:[], t:"Set 4 tượng gia đình hươu cao cổ", d:"Đặt kệ tivi, bàn làm việc. Hợp làm quà tân gia.", p:120000, s:"202", u:"https://s.shopee.vn/4B24fxixev", i:"vn-11134207-81ztc-mn16k896i8zqd3"},
+  {g:"decor", tag:[], t:"Đồng hồ treo tường gấu trúc, kim trôi", d:"Kim chạy êm, không tiếng tích tắc khi ngủ.", p:406632, s:"569", u:"https://s.shopee.vn/7VIWe5qTzY", i:"sg-11134201-7renu-m8n672xhfv7k81"},
+  {g:"decor", tag:[], t:"Kệ gỗ treo dây", d:"Kệ treo tường nhỏ cho cây, nến, đồ lặt vặt.", p:33900, s:"215", u:"https://s.shopee.vn/6L6ZFxYvyW", i:"vn-11134207-820l4-mj5qyrnjl91hfd"},
+  {g:"decor", tag:[], t:"Kệ pegboard hình vòm", d:"Bảng treo đồ linh hoạt, gọn bàn làm việc.", p:412000, s:"1k+", u:"https://s.shopee.vn/9KkApTX04Z", i:"vn-11134211-7ras8-m36dwl7503p877"},
+  {g:"decor", tag:[], t:"Tranh tô màu số hóa cá voi", d:"Tự tô theo số, xong treo tường. Có khổ 30×40 và 40×50.", p:154000, s:"126", u:"https://s.shopee.vn/8Krddhlhex", i:"cn-11134207-7r98o-lnlmyvd2qo4bed"},
+  {g:"decor", tag:[], t:"Vải treo tường khung cửa sổ", d:"Treo lên là phòng như có thêm một ô cửa sổ.", p:170898, s:"96", u:"https://s.shopee.vn/LpM70Oc8Z", i:"cn-11134207-7ras8-m6cdj5gwevq949"},
+  {g:"decor", tag:[], t:"Lọ hoa đá cuội tự nhiên", d:"Mỗi lọ một vân đá, cắm vài nhành là đủ.", p:158000, s:"126", u:"https://s.shopee.vn/7Kz6RsU08F", i:"vn-11134207-7r98o-lux004acf6ed57"},
+  {g:"decor", tag:[], t:"Nến thơm AGAYA dạng ly", d:"Bán hơn 5 nghìn, hợp làm quà nhỏ.", p:66000, s:"5k+", u:"https://s.shopee.vn/9pgRQTkbhZ", i:"sg-11134201-81ztj-mmzlc8zh90jnfa"}
+];
+const GROUPS = [["tech","Công nghệ","sạc, đèn thông minh"],["decor","Decor","đèn, cây, kệ, tượng"]];
+const fmt = n => n.toLocaleString("vi-VN") + "đ";
+const esc = s => String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const list = document.getElementById("list");
+const empty = document.getElementById("empty");
+
+function card(it){
+  return `<a class="card" href="${esc(it.u)}" target="_blank" rel="nofollow sponsored noopener">
+    <img loading="lazy" alt="" src="${esc(it.i)}.webp">
+    <div class="body"><div class="t">${esc(it.t)}</div><div class="d">${esc(it.d)}</div>
+    <div class="foot"><span class="price">${fmt(it.p)}</span><span class="sold">${esc(it.s)} đã bán</span></div>
+    <span class="go">Xem trên Shopee</span></div></a>`;
+}
+
+function render(f){
+  const keep = it => f==="all" || it.g===f || it.tag.includes(f) || (f==="cheap" && it.p<150000);
+  let html = "", n = 0;
+  if (f === "all" || f === "tech" || f === "decor") {
+    for (const [g,name,sub] of GROUPS) {
+      const rows = I.filter(it => it.g===g && keep(it));
+      if (!rows.length) continue;
+      n += rows.length;
+      html += `<h2>${name} <span>${sub}</span></h2><div class="grid">${rows.map(card).join("")}</div>`;
+    }
+  } else {
+    const rows = I.filter(keep).sort((a,b) => a.p-b.p);
+    n = rows.length;
+    if (n) html = `<div class="grid" style="margin-top:8px">${rows.map(card).join("")}</div>`;
+  }
+  list.innerHTML = html;
+  empty.hidden = n > 0;
+}
+
+document.querySelectorAll("nav button").forEach(b => b.addEventListener("click", () => {
+  document.querySelectorAll("nav button").forEach(x => x.setAttribute("aria-pressed", String(x===b)));
+  render(b.dataset.f);
+}));
+render("all");
+}
+</script>
+</body>
+</html>
